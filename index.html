@@ -29,8 +29,9 @@
     </div>
   </header>
   <section class="auth-panel" id="authPanel" aria-labelledby="authTitle">
-    <div class="auth-intro"><div class="eyebrow">Private cloud journal</div><h2 id="authTitle">Your journal, across your devices.</h2><p>New here? Enter your email to create your own private account. Already have one? Use the same email to sign in. Your entries are stored in your Supabase account, not in this browser's local storage.</p></div>
+    <div class="auth-intro"><div class="eyebrow">Private cloud journal</div><h2 id="authTitle">Your journal, across your devices.</h2><p>Create your own private account or return to your journal using Google sign-in. Your entries are stored in your Supabase account, not in this browser's local storage.</p></div>
     <div id="configMissing" hidden><p><strong>Cloud setup not finished.</strong> Open <code>config.js</code> and add your Supabase Project URL and publishable key. Follow the included SETUP.md.</p></div>
+    <button class="btn primary" id="googleBtn" type="button" hidden>Continue with Google ↗</button>
     <form class="auth-form" id="loginForm" hidden>
       <input id="loginEmail" type="email" autocomplete="email" placeholder="Your email address" aria-label="Email address" required>
       <button class="btn primary" id="loginBtn" type="submit">Continue with email ↗</button>
@@ -147,6 +148,7 @@
       $('signedInAddress').textContent=session.user.email||'your account';
       $('signedInRow').hidden=false;
       $('loginForm').hidden=true;
+      $('googleBtn').hidden=true;
       $('exportBtn').hidden=false; $('importBtn').hidden=false; $('signOutBtn').hidden=false;
       const local=readLocalEntries();
       $('localImportNotice').hidden=!Object.keys(local).length;
@@ -155,10 +157,11 @@
       shell.classList.remove('authed');
       $('signedEmail').textContent=''; $('signedInRow').hidden=true;
       $('exportBtn').hidden=true; $('importBtn').hidden=true; $('signOutBtn').hidden=true;
-      $('loginForm').hidden=!configured;
+      $('loginForm').hidden=true;
+      $('googleBtn').hidden=!configured;
       $('localImportNotice').hidden=true;
       entries={}; renderArchive(); renderChart();
-      if(configured) setAuthStatus('Enter your email to create an account or sign in.');
+      if(configured) setAuthStatus('Continue with Google to create an account or sign in.');
     }
   }
   async function fetchCloudEntries(){
@@ -188,6 +191,16 @@
       if(data.session && !Object.keys(entries).length) fetchCloudEntries();
     });
   }
+
+  $('googleBtn').addEventListener('click',async()=>{
+    if(!supabaseClient){setAuthStatus('Cloud configuration is missing.',true);return;}
+    $('googleBtn').disabled=true; $('googleBtn').textContent='Connecting to Google…';
+    const {error}=await supabaseClient.auth.signInWithOAuth({
+      provider:'google',
+      options:{redirectTo:window.location.origin+window.location.pathname}
+    });
+    if(error){$('googleBtn').disabled=false; $('googleBtn').textContent='Continue with Google ↗'; setAuthStatus('Google sign-in could not start: '+error.message,true);}
+  });
 
   $('loginForm').addEventListener('submit',async e=>{
     e.preventDefault();
