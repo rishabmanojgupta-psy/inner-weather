@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f0e8">
+<title>Inner Weather — Private Cloud Journal</title>
+<style>
+:root{--paper:#f3f0e8;--paper-2:#eae6dc;--ink:#202b31;--muted:#69777a;--line:#d9d6cc;--white:#fbfaf6;--teal:#547d78;--teal-dark:#345b57;--blue:#768e9a;--sand:#d6b88d;--coral:#c98270;--lav:#9b91ad;--shadow:0 12px 32px rgba(40,52,52,.07);--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-serif,Georgia,"Times New Roman",serif;line-height:1.45}.shell{max-width:1180px;margin:auto;padding:26px 24px 60px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 2px 24px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px}.mark{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--teal-dark);color:#f9f7f0;font-size:21px}.brand small,.eyebrow{font:700 10px/1.3 ui-sans-serif,system-ui,sans-serif;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}.brand strong{display:block;font-size:18px;font-weight:600;letter-spacing:-.02em}.top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.btn{border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);padding:10px 15px;font:600 12px ui-sans-serif,system-ui,sans-serif;cursor:pointer;transition:.18s}.btn:hover{border-color:var(--teal);transform:translateY(-1px)}.btn.primary{background:var(--teal-dark);border-color:var(--teal-dark);color:white}.btn.danger{color:#9d5146;border-color:#d9b7ae}.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;padding:34px 2px 26px;align-items:end}.hero h1{font-size:clamp(38px,6vw,66px);font-weight:500;line-height:.98;letter-spacing:-.055em;margin:10px 0 15px;max-width:650px}.hero p{color:var(--muted);font:15px/1.65 ui-sans-serif,system-ui,sans-serif;max-width:570px;margin:0}.hero-note{justify-self:end;max-width:300px;border-left:2px solid var(--sand);padding:8px 0 8px 17px;color:#647071;font-size:15px;font-style:italic}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr);gap:20px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:23px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}.panel h2{font-size:24px;font-weight:500;letter-spacing:-.03em;margin:4px 0 0}.panel h3{font-size:16px;font-weight:600;margin:0}.sub{font:12px/1.55 ui-sans-serif,system-ui,sans-serif;color:var(--muted)}.date-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.date-row input{max-width:165px}.field-label{display:block;font:700 11px ui-sans-serif,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#69777a;margin-bottom:9px}.date-input,input[type=date],input[type=number],textarea,select{font:14px ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:#f7f5ef;border:1px solid var(--line);border-radius:11px;padding:11px 12px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(84,125,120,.12)}textarea{width:100%;resize:vertical;min-height:84px;line-height:1.55}input[type=date]{padding:9px 10px}.sliders{display:grid;gap:19px;margin:21px 0}.slider-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.slider-top strong{font-size:17px;font-weight:500}.score{font:700 13px ui-sans-serif,system-ui,sans-serif;color:var(--teal-dark);font-variant-numeric:tabular-nums}.scale{display:flex;align-items:center;gap:12px}.scale input{width:100%;accent-color:var(--teal)}.scale small{font:10px ui-sans-serif,system-ui,sans-serif;color:#8a9491;white-space:nowrap}.slider-caption{font:12px ui-sans-serif,system-ui,sans-serif;color:var(--muted);margin-top:3px}.weather-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:11px 0 21px}.weather{min-height:79px;border:1px solid var(--line);background:#f8f6f0;border-radius:13px;padding:10px 8px;text-align:left;cursor:pointer;color:var(--ink);transition:.18s}.weather:hover{border-color:var(--blue)}.weather[aria-pressed=true]{background:#e8efeb;border:1.5px solid var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}.weather .emoji{font-size:20px;display:block;margin-bottom:5px}.weather b{font:600 11px ui-sans-serif,system-ui,sans-serif;display:block}.weather span:last-child{font:10px ui-sans-serif,system-ui,sans-serif;color:var(--muted)}.divider{height:1px;background:var(--line);margin:20px 0}.prompt{margin:17px 0}.prompt .field-label{margin-bottom:7px}.prompt .hint{font:11px ui-sans-serif,system-ui,sans-serif;color:#899391;margin-top:6px}.row-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tag-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.tag{font:11px ui-sans-serif,system-ui,sans-serif;border:1px solid var(--line);background:#f8f6f0;border-radius:999px;padding:8px 11px;color:#596668;cursor:pointer}.tag[aria-pressed=true]{background:#e8efeb;border-color:var(--teal);color:var(--teal-dark)}.form-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px}.save-status{font:11px ui-sans-serif,system-ui,sans-serif;color:var(--muted)}.side-stack{display:grid;gap:20px}.chart-box{background:#f7f5ef;border:1px solid var(--line);border-radius:15px;padding:15px;margin-top:14px}.chart-meta{display:flex;gap:14px;flex-wrap:wrap;font:10px ui-sans-serif,system-ui,sans-serif;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.chart{width:100%;height:165px;display:block;overflow:visible}.chart text{font:10px ui-sans-serif,system-ui,sans-serif;fill:#84908d}.chart .gridline{stroke:#e3dfd5;stroke-width:1}.chart .moodline{fill:none;stroke:#527b76;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.chart .energyline{fill:none;stroke:#8298a3;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:4 4}.chart circle{fill:#527b76;stroke:#f7f5ef;stroke-width:2}.insight{font:12px/1.6 ui-sans-serif,system-ui,sans-serif;color:#657271;margin:12px 1px 0}.archive-list{display:grid;gap:9px;margin-top:14px}.entry{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fcfbf7}.entry-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.entry-date{font:600 12px ui-sans-serif,system-ui,sans-serif}.entry-weather{font:10px ui-sans-serif,system-ui,sans-serif;color:var(--teal-dark);background:#eaf0eb;padding:5px 8px;border-radius:999px}.entry-scores{display:flex;gap:13px;margin-top:10px;font:11px ui-sans-serif,system-ui,sans-serif;color:#687674}.entry-scores b{color:var(--ink);font-size:13px}.entry-preview{font:12px/1.5 ui-sans-serif,system-ui,sans-serif;color:#657170;margin-top:9px;white-space:pre-wrap}.entry-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:8px}.tiny{border:0;background:transparent;color:var(--muted);font:11px ui-sans-serif,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}.empty{padding:25px 10px;text-align:center;color:var(--muted);font:13px/1.6 ui-sans-serif,system-ui,sans-serif}.empty .cloud{font-size:29px;display:block;margin-bottom:7px}.privacy{margin-top:20px;border:1px dashed #c8c5ba;border-radius:14px;padding:13px 15px;color:#687472;font:11px/1.6 ui-sans-serif,system-ui,sans-serif}.privacy strong{color:#465553}.modal-backdrop{position:fixed;inset:0;background:rgba(28,37,39,.35);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal-backdrop.open{display:flex}.modal{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:430px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.18)}.modal h3{margin:0 0 9px;font-size:22px;font-weight:500}.modal p{font:13px/1.6 ui-sans-serif,system-ui,sans-serif;color:var(--muted)}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:17px}.footnote{text-align:center;color:#929993;font:10px ui-sans-serif,system-ui,sans-serif;margin-top:28px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-note{justify-self:start;max-width:500px}.side-stack{grid-template-columns:1fr 1fr}.side-stack .panel:last-child{grid-column:1/-1}}
+@media(max-width:560px){.shell{padding:15px 12px 35px}.topbar{align-items:flex-start}.top-actions{justify-content:flex-end}.top-actions .btn{padding:8px 10px;font-size:10px}.hero{padding:25px 2px 20px;gap:16px}.hero h1{font-size:43px}.hero p{font-size:13px}.panel{padding:17px;border-radius:16px}.side-stack{grid-template-columns:1fr}.side-stack .panel:last-child{grid-column:auto}.weather-grid{grid-template-columns:repeat(2,1fr)}.row-two{grid-template-columns:1fr}.form-foot{align-items:flex-start;flex-direction:column}.form-foot .btn{width:100%}}
+
+.auth-panel{margin:20px 0 5px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:19px 22px;display:grid;grid-template-columns:1fr minmax(260px,.8fr);gap:22px;align-items:center}.auth-panel h2{font-size:21px;font-weight:500;margin:4px 0 7px}.auth-panel p{font:12px/1.6 ui-sans-serif,system-ui,sans-serif;color:var(--muted);margin:0}.auth-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.auth-form input{flex:1;min-width:170px}.auth-status{font:11px/1.5 ui-sans-serif,system-ui,sans-serif;color:var(--muted);margin-top:8px;min-height:17px}.auth-status.error{color:#9d5146}.signed-in-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font:12px ui-sans-serif,system-ui,sans-serif;color:var(--muted)}.signed-in-row strong{color:var(--teal-dark);font-weight:600}.top-actions .signed-email{font:11px ui-sans-serif,system-ui,sans-serif;color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cloud-note{margin-top:12px;border:1px solid #d8e2dc;background:#f0f4ef;border-radius:12px;padding:12px 14px;font:11px/1.6 ui-sans-serif,system-ui,sans-serif;color:#52645f}.cloud-note button{margin-top:7px}.shell:not(.authed) #appContent{display:none}.shell:not(.authed) .cloud-only{display:none!important}.shell.authed #authPanel{padding:12px 17px;grid-template-columns:1fr}.shell.authed #authPanel .auth-intro,.shell.authed #loginForm,.shell.authed #configMissing{display:none}.shell.authed #signedInRow{display:flex}.shell:not(.authed) #signedInRow{display:none}.shell:not(.authed) #authPanel{margin-top:24px}.shell.authed #authPanel{margin-top:12px;box-shadow:none;background:transparent}.cloud-only[hidden],[hidden]{display:none!important}
+@media(max-width:700px){.auth-panel{grid-template-columns:1fr;padding:17px}.top-actions .signed-email{display:none}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <div class="brand"><div class="mark">☼</div><div><small>A private field guide</small><strong>INNER WEATHER</strong></div></div>
+    <div class="top-actions">
+      <span class="signed-email" id="signedEmail"></span>
+      <button class="btn cloud-only" id="exportBtn" type="button" hidden>Export backup</button>
+      <button class="btn cloud-only" id="importBtn" type="button" hidden>Import backup</button>
+      <button class="btn cloud-only" id="signOutBtn" type="button" hidden>Sign out</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+  <section class="auth-panel" id="authPanel" aria-labelledby="authTitle">
+    <div class="auth-intro"><div class="eyebrow">Private cloud journal</div><h2 id="authTitle">Your journal, across your devices.</h2><p>Sign in using a one-time email link. Your entries are stored in your private Supabase account, not in this browser's local storage.</p></div>
+    <div id="configMissing" hidden><p><strong>Cloud setup not finished.</strong> Open <code>config.js</code> and add your Supabase Project URL and publishable key. Follow the included SETUP.md.</p></div>
+    <form class="auth-form" id="loginForm" hidden>
+      <input id="loginEmail" type="email" autocomplete="email" placeholder="Your email address" aria-label="Email address" required>
+      <button class="btn primary" id="loginBtn" type="submit">Email me a sign-in link ↗</button>
+    </form>
+    <div class="auth-status" id="authStatus" role="status" aria-live="polite"></div>
+    <div class="signed-in-row" id="signedInRow" hidden><span>Signed in as <strong id="signedInAddress"></strong> · cloud sync enabled</span><span class="sub">Changes sync when you save and when you reopen the app.</span></div>
+    <div class="cloud-note" id="localImportNotice" hidden>Entries from the earlier on-device version were found in this browser. Import them into your cloud journal once you're signed in. The original local copy will remain untouched.<br><button class="btn" id="importLocalBtn" type="button">Import entries from this browser</button></div>
+  </section>
+  <div id="appContent">
+  <section class="hero">
+    <div><div class="eyebrow">A daily check-in · at your own pace</div><h1>Track the weather,<br>not your worth.</h1><p>A quiet place to notice your mood, energy and the things happening around them. No streaks to maintain. No “good day” required.</p></div>
+    <div class="hero-note">“Some days are cloudy. That is information, not a failure.”</div>
+  </section>
+  <main class="layout">
+    <section class="panel" aria-labelledby="checkinTitle">
+      <div class="panel-head"><div><div class="eyebrow">01 / Daily record</div><h2 id="checkinTitle">Today's check-in</h2><div class="sub" id="dateSub">A snapshot, not a verdict.</div></div><div class="date-row"><button class="btn" id="todayBtn" type="button">Today</button><input id="entryDate" type="date" aria-label="Entry date"></div></div>
+      <div class="field-label">Your emotional climate</div>
+      <div class="sliders">
+        <div><div class="slider-top"><strong>Mood</strong><span class="score"><span id="moodValue">5</span> / 10</span></div><div class="scale"><small>Very low</small><input id="mood" type="range" min="0" max="10" value="5"><small>Good</small></div><div class="slider-caption" id="moodCaption">Somewhere in between</div></div>
+        <div><div class="slider-top"><strong>Energy</strong><span class="score"><span id="energyValue">5</span> / 10</span></div><div class="scale"><small>Drained</small><input id="energy" type="range" min="0" max="10" value="5"><small>Full</small></div><div class="slider-caption" id="energyCaption">Moderate</div></div>
+        <div><div class="slider-top"><strong>Inner load</strong><span class="score"><span id="loadValue">5</span> / 10</span></div><div class="scale"><small>Light</small><input id="load" type="range" min="0" max="10" value="5"><small>Heavy</small></div><div class="slider-caption" id="loadCaption">Quite a bit</div></div>
+      </div>
+      <div class="divider"></div>
+      <div class="field-label">If today had weather, what would it be?</div>
+      <div class="sub">Pick the closest one. You can change it later.</div>
+      <div class="weather-grid" id="weatherGrid">
+        <button class="weather" data-weather="Clear" aria-pressed="false" type="button"><span class="emoji">☀️</span><b>Clear</b><span>Settled</span></button>
+        <button class="weather" data-weather="Cloudy" aria-pressed="false" type="button"><span class="emoji">☁️</span><b>Cloudy</b><span>Low / uncertain</span></button>
+        <button class="weather" data-weather="Foggy" aria-pressed="false" type="button"><span class="emoji">🌫️</span><b>Foggy</b><span>Numb / distant</span></button>
+        <button class="weather" data-weather="Rainy" aria-pressed="false" type="button"><span class="emoji">🌧️</span><b>Rainy</b><span>Sadness present</span></button>
+        <button class="weather" data-weather="Stormy" aria-pressed="false" type="button"><span class="emoji">⛈️</span><b>Stormy</b><span>Intense</span></button>
+        <button class="weather" data-weather="Mixed" aria-pressed="false" type="button"><span class="emoji">🌤️</span><b>Mixed</b><span>Hard to name</span></button>
+      </div>
+      <div class="divider"></div>
+      <div class="eyebrow">02 / Context, not judgement</div>
+      <div class="row-two" style="margin-top:14px">
+        <div><label class="field-label" for="sleep">Sleep last night (hours)</label><input id="sleep" type="number" min="0" max="24" step="0.5" placeholder="e.g. 7" style="width:100%"></div>
+        <div><div class="field-label">What was around today?</div><div class="sub">Choose any that fit.</div></div>
+      </div>
+      <div class="tag-list" id="tagList">
+        <button class="tag" data-tag="Study / work pressure" aria-pressed="false" type="button">Study / work pressure</button>
+        <button class="tag" data-tag="Time alone" aria-pressed="false" type="button">Time alone</button>
+        <button class="tag" data-tag="Social connection" aria-pressed="false" type="button">Social connection</button>
+        <button class="tag" data-tag="Conflict / overthinking" aria-pressed="false" type="button">Conflict / overthinking</button>
+        <button class="tag" data-tag="Movement / outdoors" aria-pressed="false" type="button">Movement / outdoors</button>
+        <button class="tag" data-tag="Something enjoyable" aria-pressed="false" type="button">Something enjoyable</button>
+        <button class="tag" data-tag="Routine disrupted" aria-pressed="false" type="button">Routine disrupted</button>
+        <button class="tag" data-tag="No clear trigger" aria-pressed="false" type="button">No clear trigger</button>
+      </div>
+      <div class="divider"></div>
+      <div class="eyebrow">03 / A few private lines</div>
+      <div class="prompt"><label class="field-label" for="thought">What's taking up space in my head?</label><textarea id="thought" placeholder="A thought, a worry, a memory, or just a few words..."></textarea></div>
+      <div class="prompt"><label class="field-label" for="moment">Was there a moment that shifted my day?</label><textarea id="moment" placeholder="Something that made the day heavier, lighter, or different..."></textarea></div>
+      <div class="prompt"><label class="field-label" for="need">What do I need right now?</label><textarea id="need" placeholder="Rest, space, company, reassurance, food, a break..."></textarea></div>
+      <div class="form-foot"><span class="save-status" id="saveStatus" role="status">Your entries stay on this device.</span><button class="btn primary" id="saveBtn" type="button">Save this day ↗</button></div>
+    </section>
+    <aside class="side-stack">
+      <section class="panel"><div class="eyebrow">04 / Pattern observatory</div><h2>Noticing over time</h2><div class="sub">Your last 14 recorded days. Missing days stay missing — no filling them in.</div>
+        <div class="chart-box"><div class="chart-meta"><span><i class="dot" style="background:#527b76"></i>Mood</span><span><i class="dot" style="background:#8298a3"></i>Energy</span></div><svg class="chart" id="trendChart" viewBox="0 0 330 165" role="img" aria-label="Mood and energy trend for the last 14 entries"></svg><div class="sub" id="chartSummary">Your pattern will appear after you save a few entries.</div></div>
+        <p class="insight" id="insightText">Look for patterns gently. A score is a clue about a day, not a measure of you.</p>
+      </section>
+      <section class="panel"><div class="panel-head" style="margin-bottom:8px"><div><div class="eyebrow">05 / Your archive</div><h2>Past entries</h2></div><span class="sub" id="entryCount">0 entries</span></div><div class="sub">Select an entry to reopen and edit it.</div><div class="archive-list" id="archiveList"><div class="empty"><span class="cloud">☁</span>Your archive is quiet for now.<br>Your first saved day will appear here.</div></div></section>
+    </aside>
+  </main>
+  <div class="privacy"><strong>A note about privacy.</strong> Your journal entries are stored in your Supabase database and protected by account sign-in plus row-level security. Use “Export backup” periodically. Sign out on shared devices. Do not use this as an emergency service or a substitute for clinical care.</div>
+  <div class="footnote">INNER WEATHER · A record of experience, not a diagnostic tool.</div>
+  </div><!-- /appContent -->
+</div>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><h3 id="modalTitle">Delete this entry?</h3><p id="modalText">This cannot be undone unless you have an exported backup.</p><div class="modal-actions"><button class="btn" id="cancelDelete" type="button">Cancel</button><button class="btn danger" id="confirmDelete" type="button">Delete entry</button></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
+<script>
+(() => {
+  'use strict';
+  const KEY = 'inner-weather-log-v1';
+  const TABLE = 'mood_entries';
+  const $ = (id) => document.getElementById(id);
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+  const defaultEntry = (date) => ({date, mood:5, energy:5, load:5, weather:'Mixed', sleep:'', tags:[], thought:'', moment:'', need:''});
+  const cfg = window.INNER_WEATHER_CONFIG || {};
+  const configured = Boolean(cfg.supabaseUrl && cfg.supabasePublishableKey && !String(cfg.supabaseUrl).includes('YOUR_PROJECT') && !String(cfg.supabasePublishableKey).includes('YOUR_'));
+  let supabaseClient = null;
+  let session = null;
+  let entries = {};
+  let selectedWeather = 'Mixed';
+  let selectedTags = new Set();
+  let deleteTarget = null;
+  let loadSequence = 0;
+
+  if (configured && window.supabase?.createClient) {
+    supabaseClient = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+  } else {
+    $('configMissing').hidden = false;
+    $('authStatus').textContent = configured ? 'The Supabase client library did not load. Check your internet connection and refresh.' : '';
+  }
+
+  const currentDate = () => $('entryDate').value || today();
+  const moodCaption = n => n<=2?'Very low':n<=4?'Low':n<=6?'Somewhere in between':n<=8?'Fairly okay':'Good / settled';
+  const energyCaption = n => n<=2?'Drained':n<=4?'Low battery':n<=6?'Moderate':n<=8?'Energised':'Very energised';
+  const loadCaption = n => n<=2?'Light':n<=4?'Manageable':n<=6?'Quite a bit':n<=8?'Heavy':'Overwhelming';
+  function setAuthStatus(message, isError=false){ const el=$('authStatus'); el.textContent=message; el.classList.toggle('error',isError); }
+  function readLocalEntries(){
+    try { const raw=localStorage.getItem(KEY); if(!raw)return {}; const parsed=JSON.parse(raw); return parsed && parsed.entries && typeof parsed.entries==='object' ? parsed.entries : {}; }
+    catch(e){ console.warn('Could not inspect earlier local journal data.',e); return {}; }
+  }
+  function showSession(nextSession){
+    session=nextSession;
+    const shell=document.querySelector('.shell');
+    if(session){
+      shell.classList.add('authed');
+      $('signedEmail').textContent=session.user.email||'Signed in';
+      $('signedInAddress').textContent=session.user.email||'your account';
+      $('signedInRow').hidden=false;
+      $('loginForm').hidden=true;
+      $('exportBtn').hidden=false; $('importBtn').hidden=false; $('signOutBtn').hidden=false;
+      const local=readLocalEntries();
+      $('localImportNotice').hidden=!Object.keys(local).length;
+      setAuthStatus('Signed in. Loading your cloud journal…');
+    } else {
+      shell.classList.remove('authed');
+      $('signedEmail').textContent=''; $('signedInRow').hidden=true;
+      $('exportBtn').hidden=true; $('importBtn').hidden=true; $('signOutBtn').hidden=true;
+      $('loginForm').hidden=!configured;
+      $('localImportNotice').hidden=true;
+      entries={}; renderArchive(); renderChart();
+      if(configured) setAuthStatus('Enter the email address invited to your journal.');
+    }
+  }
+  async function fetchCloudEntries(){
+    if(!session || !supabaseClient)return;
+    const seq=++loadSequence;
+    $('saveStatus').textContent='Syncing your journal…';
+    const {data,error}=await supabaseClient.from(TABLE).select('entry_date, entry').order('entry_date',{ascending:true});
+    if(seq!==loadSequence || !session)return;
+    if(error){ setAuthStatus('Could not load the cloud journal: '+error.message,true); $('saveStatus').textContent='Cloud sync failed.'; return; }
+    const loaded={};
+    for(const row of (data||[])) if(row.entry_date && row.entry && typeof row.entry==='object') loaded[row.entry_date]=row.entry;
+    entries=loaded;
+    renderArchive(); renderChart(); loadDate(currentDate());
+    setAuthStatus('Your private cloud journal is ready.');
+    $('saveStatus').textContent='Synced with your cloud journal.';
+  }
+  if(supabaseClient){
+    supabaseClient.auth.onAuthStateChange((_event,nextSession)=>{
+      showSession(nextSession);
+      // Defer data access until after the auth callback has returned.
+      Promise.resolve().then(()=> nextSession ? fetchCloudEntries() : undefined);
+    });
+    supabaseClient.auth.getSession().then(({data,error})=>{
+      if(error){setAuthStatus('Could not check sign-in status: '+error.message,true);return;}
+      // onAuthStateChange also fires during initialization; this keeps the UI in sync.
+      if(data.session && !session) showSession(data.session);
+      if(data.session && !Object.keys(entries).length) fetchCloudEntries();
+    });
+  }
+
+  $('loginForm').addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!supabaseClient){setAuthStatus('Cloud configuration is missing.',true);return;}
+    const email=$('loginEmail').value.trim();
+    if(!email){setAuthStatus('Enter your email address.',true);return;}
+    $('loginBtn').disabled=true; $('loginBtn').textContent='Sending…';
+    const {error}=await supabaseClient.auth.signInWithOtp({
+      email,
+      options:{shouldCreateUser:false,emailRedirectTo:window.location.origin+window.location.pathname}
+    });
+    $('loginBtn').disabled=false; $('loginBtn').textContent='Email me a sign-in link ↗';
+    if(error) setAuthStatus('Could not send the link: '+error.message,true);
+    else setAuthStatus('Check your inbox. Open the sign-in link on this device to access your journal. The link expires; request another if needed.');
+  });
+  $('signOutBtn').addEventListener('click',async()=>{
+    if(!supabaseClient)return;
+    const {error}=await supabaseClient.auth.signOut();
+    if(error)setAuthStatus('Sign-out failed: '+error.message,true);
+  });
+
+  function updateSliderLabels(){ [['mood','moodValue','moodCaption',moodCaption],['energy','energyValue','energyCaption',energyCaption],['load','loadValue','loadCaption',loadCaption]].forEach(([id,val,cap,fn])=>{const n=Number($(id).value);$(val).textContent=n;$(cap).textContent=fn(n);}); }
+  function setWeather(weather){selectedWeather=weather;document.querySelectorAll('.weather').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.weather===weather)));}
+  function setTags(tags){selectedTags=new Set(tags||[]);document.querySelectorAll('.tag').forEach(b=>b.setAttribute('aria-pressed',String(selectedTags.has(b.dataset.tag))));}
+  function loadDate(date){$('entryDate').value=date;const e=entries[date]||defaultEntry(date);['mood','energy','load'].forEach(k=>$(k).value=e[k]??5);$('sleep').value=e.sleep??'';$('thought').value=e.thought??'';$('moment').value=e.moment??'';$('need').value=e.need??'';setWeather(e.weather||'Mixed');setTags(e.tags||[]);updateSliderLabels();$('checkinTitle').textContent=date===today()?"Today's check-in":"Daily check-in";$('dateSub').textContent=entries[date]?'You have a saved entry for this date.':'A snapshot, not a verdict.';$('saveStatus').textContent=entries[date]?'Existing cloud entry loaded.':'Ready when you are.';}
+  function getForm(){const sleep=$('sleep').value.trim();return {date:currentDate(),mood:Number($('mood').value),energy:Number($('energy').value),load:Number($('load').value),weather:selectedWeather,sleep:sleep===''?'':Number(sleep),tags:[...selectedTags],thought:$('thought').value.trim(),moment:$('moment').value.trim(),need:$('need').value.trim()};}
+  async function save(){
+    if(!session || !supabaseClient){setAuthStatus('Sign in before saving.',true);return;}
+    const e=getForm();
+    if(e.sleep!==''&&(!Number.isFinite(e.sleep)||e.sleep<0||e.sleep>24)){alert('Please enter sleep between 0 and 24 hours.');return;}
+    $('saveBtn').disabled=true; $('saveBtn').textContent='Saving…'; $('saveStatus').textContent='Saving securely to your cloud journal…';
+    const {error}=await supabaseClient.from(TABLE).upsert({user_id:session.user.id,entry_date:e.date,entry:e},{onConflict:'user_id,entry_date'});
+    $('saveBtn').disabled=false; $('saveBtn').textContent='Save this day ↗';
+    if(error){$('saveStatus').textContent='Save failed. Your entry has not been confirmed in the cloud.';setAuthStatus('Could not save entry: '+error.message,true);return;}
+    entries[e.date]=e; renderArchive(); renderChart(); $('dateSub').textContent='A snapshot, not a verdict.'; $('saveStatus').textContent='Saved and synced for '+formatDate(e.date)+'.';
+  }
+  function formatDate(s){const d=new Date(s+'T12:00:00');return d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});}
+  function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function renderArchive(){const dates=Object.keys(entries).sort((a,b)=>b.localeCompare(a));$('entryCount').textContent=`${dates.length} ${dates.length===1?'entry':'entries'}`;const list=$('archiveList');if(!dates.length){list.innerHTML='<div class="empty"><span class="cloud">☁</span>Your archive is quiet for now.<br>Your first saved day will appear here.</div>';return;}list.innerHTML=dates.slice(0,12).map(date=>{const e=entries[date];const preview=e.thought||e.moment||e.need||'';return `<article class="entry"><div class="entry-top"><span class="entry-date">${escapeHTML(formatDate(date))}</span><span class="entry-weather">${escapeHTML(e.weather||'Mixed')}</span></div><div class="entry-scores"><span>Mood <b>${Number(e.mood)}/10</b></span><span>Energy <b>${Number(e.energy)}/10</b></span><span>Load <b>${Number(e.load)}/10</b></span></div>${preview?`<div class="entry-preview">${escapeHTML(preview.slice(0,150))}${preview.length>150?'…':''}</div>`:''}<div class="entry-actions"><button class="tiny" data-open="${escapeHTML(date)}" type="button">Open / edit</button><button class="tiny" data-delete="${escapeHTML(date)}" type="button">Delete</button></div></article>`;}).join('')+(dates.length>12?`<div class="sub">Showing the 12 most recent entries. Export a backup for your full archive.</div>`:'');list.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{loadDate(b.dataset.open);window.scrollTo({top:0,behavior:'smooth'});}));list.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>openDelete(b.dataset.delete)));}
+  function renderChart(){const svg=$('trendChart');const dates=Object.keys(entries).sort().slice(-14);const W=330,H=165,L=24,R=8,T=12,B=25,innerW=W-L-R,innerH=H-T-B;let bits='';[0,5,10].forEach(v=>{const y=T+innerH-(v/10)*innerH;bits+=`<line class="gridline" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text x="2" y="${y+3}">${v}</text>`;});if(!dates.length){svg.innerHTML=bits+`<text x="${W/2}" y="${H/2}" text-anchor="middle">Your first saved entry will start the chart</text>`;$('chartSummary').textContent='No entries recorded yet.';$('insightText').textContent='Look for patterns gently. A score is a clue about a day, not a measure of you.';return;}const x=i=>dates.length===1?L+innerW/2:L+(i/(dates.length-1))*innerW;const y=v=>T+innerH-(Math.max(0,Math.min(10,Number(v)||0))/10)*innerH;const path=key=>dates.map((d,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(entries[d][key]).toFixed(1)}`).join(' ');bits+=`<path class="moodline" d="${path('mood')}"/><path class="energyline" d="${path('energy')}"/>`;dates.forEach((d,i)=>{bits+=`<circle cx="${x(i)}" cy="${y(entries[d].mood)}" r="3.5"/><text x="${x(i)}" y="${H-6}" text-anchor="middle">${escapeHTML(d.slice(5).replace('-','/'))}</text>`;});svg.innerHTML=bits;const vals=dates.map(d=>Number(entries[d].mood));const avg=vals.reduce((a,b)=>a+b,0)/vals.length;$('chartSummary').textContent=`${dates.length} recorded ${dates.length===1?'day':'days'} · average mood ${avg.toFixed(1)}/10`;if(dates.length>=4){const recent=vals.slice(-Math.min(4,vals.length));const prior=vals.slice(0,Math.max(1,vals.length-recent.length));const diff=recent.reduce((a,b)=>a+b,0)/recent.length-prior.reduce((a,b)=>a+b,0)/prior.length;$('insightText').textContent=diff>.7?'Your more recent entries are higher on average than the earlier ones shown. Notice what may have supported that shift.':diff<-.7?'Your more recent entries are lower on average than the earlier ones shown. Consider sharing this pattern with someone supporting your care.':'Your recent mood average is broadly similar to the earlier entries shown. Look at context and sleep alongside the numbers.';}else{$('insightText').textContent='A few more entries will make patterns easier to notice. Missing days are not treated as zero.';}}
+  function openDelete(date){deleteTarget=date;$('modalTitle').textContent='Delete this entry?';$('modalText').textContent=`The entry from ${formatDate(date)} will be permanently removed from your cloud journal.`;$('modalBackdrop').classList.add('open');}
+  $('cancelDelete').addEventListener('click',()=>$('modalBackdrop').classList.remove('open'));$('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))$('modalBackdrop').classList.remove('open');});
+  $('confirmDelete').addEventListener('click',async()=>{if(deleteTarget && session){$('confirmDelete').disabled=true;const {error}=await supabaseClient.from(TABLE).delete().eq('user_id',session.user.id).eq('entry_date',deleteTarget);$('confirmDelete').disabled=false;if(error){setAuthStatus('Could not delete entry: '+error.message,true);}else{delete entries[deleteTarget];renderArchive();renderChart();if(currentDate()===deleteTarget)loadDate(deleteTarget);$('saveStatus').textContent='Entry deleted from your cloud journal.';}}$('modalBackdrop').classList.remove('open');deleteTarget=null;});
+  $('mood').addEventListener('input',updateSliderLabels);$('energy').addEventListener('input',updateSliderLabels);$('load').addEventListener('input',updateSliderLabels);
+  document.querySelectorAll('.weather').forEach(b=>b.addEventListener('click',()=>setWeather(b.dataset.weather)));document.querySelectorAll('.tag').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.tag;if(selectedTags.has(t))selectedTags.delete(t);else selectedTags.add(t);b.setAttribute('aria-pressed',String(selectedTags.has(t)));}));
+  $('entryDate').addEventListener('change',e=>loadDate(e.target.value||today()));$('todayBtn').addEventListener('click',()=>loadDate(today()));$('saveBtn').addEventListener('click',save);
+  function downloadBackup(){const blob=new Blob([JSON.stringify({app:'Inner Weather Log',version:1,exportedAt:new Date().toISOString(),entries},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`inner-weather-backup-${today()}.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);$('saveStatus').textContent='Cloud journal backup exported.';}
+  $('exportBtn').addEventListener('click',downloadBackup);
+  async function uploadEntries(incoming,originLabel){
+    if(!session){setAuthStatus('Sign in before importing.',true);return;}
+    const rows=Object.entries(incoming).filter(([date,e])=>/^\d{4}-\d{2}-\d{2}$/.test(date)&&e&&typeof e==='object').map(([date,e])=>({user_id:session.user.id,entry_date:date,entry:{...e,date}}));
+    if(!rows.length){alert('No valid daily entries were found.');return;}
+    if(!confirm(`Import ${rows.length} entries into your cloud journal? Entries for matching dates will be replaced.`))return;
+    $('saveStatus').textContent='Importing entries to the cloud…';
+    const {error}=await supabaseClient.from(TABLE).upsert(rows,{onConflict:'user_id,entry_date'});
+    if(error){setAuthStatus('Import failed: '+error.message,true);$('saveStatus').textContent='Import failed.';return;}
+    await fetchCloudEntries(); $('saveStatus').textContent=`Imported ${rows.length} entries from ${originLabel}.`;
+  }
+  $('importBtn').addEventListener('click',()=>$('importFile').click());
+  $('importFile').addEventListener('change',async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data.entries||typeof data.entries!=='object'||Array.isArray(data.entries))throw new Error('This file does not look like an Inner Weather backup.');await uploadEntries(data.entries,'backup file');}catch(err){alert('Could not import this file: '+err.message);}finally{e.target.value='';}});
+  $('importLocalBtn').addEventListener('click',()=>uploadEntries(readLocalEntries(),'this browser'));
+  // Refresh from the cloud whenever the page is reopened or brought back into focus.
+  window.addEventListener('focus',()=>{if(session)fetchCloudEntries();});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&session)fetchCloudEntries();});
+  $('entryDate').value=today();loadDate(today());renderArchive();renderChart();
+})();
+</script>
+</body>
+</html>
