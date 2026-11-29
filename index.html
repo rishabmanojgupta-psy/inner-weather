@@ -317,11 +317,12 @@
     if(deleteTarget && guestMode){
       const removed=entries[deleteTarget];
       delete entries[deleteTarget];
-      try { writeGuestEntries(); }
-      catch(err) { entries[deleteTarget]=removed; $('saveStatus').textContent='Could not delete the entry from this browser.'; }
+      let saved=false;
+      try { writeGuestEntries(); saved=true; }
+      catch(err) { entries[deleteTarget]=removed; }
       renderArchive(); renderChart();
       if(currentDate()===deleteTarget)loadDate(deleteTarget);
-      $('saveStatus').textContent='Entry deleted from this browser.';
+      $('saveStatus').textContent=saved?'Entry deleted from this browser.':'Could not delete the entry from this browser.';
     } else if(deleteTarget && session){
       $('confirmDelete').disabled=true;
       const {error}=await supabaseClient.from(TABLE).delete().eq('user_id',session.user.id).eq('entry_date',deleteTarget);
