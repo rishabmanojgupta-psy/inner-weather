@@ -29,11 +29,11 @@
     </div>
   </header>
   <section class="auth-panel" id="authPanel" aria-labelledby="authTitle">
-    <div class="auth-intro"><div class="eyebrow">Private cloud journal</div><h2 id="authTitle">Your journal, across your devices.</h2><p>Sign in using a one-time email link. Your entries are stored in your private Supabase account, not in this browser's local storage.</p></div>
+    <div class="auth-intro"><div class="eyebrow">Private cloud journal</div><h2 id="authTitle">Your journal, across your devices.</h2><p>New here? Enter your email to create your own private account. Already have one? Use the same email to sign in. Your entries are stored in your Supabase account, not in this browser's local storage.</p></div>
     <div id="configMissing" hidden><p><strong>Cloud setup not finished.</strong> Open <code>config.js</code> and add your Supabase Project URL and publishable key. Follow the included SETUP.md.</p></div>
     <form class="auth-form" id="loginForm" hidden>
       <input id="loginEmail" type="email" autocomplete="email" placeholder="Your email address" aria-label="Email address" required>
-      <button class="btn primary" id="loginBtn" type="submit">Email me a sign-in link ↗</button>
+      <button class="btn primary" id="loginBtn" type="submit">Continue with email ↗</button>
     </form>
     <div class="auth-status" id="authStatus" role="status" aria-live="polite"></div>
     <div class="signed-in-row" id="signedInRow" hidden><span>Signed in as <strong id="signedInAddress"></strong> · cloud sync enabled</span><span class="sub">Changes sync when you save and when you reopen the app.</span></div>
@@ -158,7 +158,7 @@
       $('loginForm').hidden=!configured;
       $('localImportNotice').hidden=true;
       entries={}; renderArchive(); renderChart();
-      if(configured) setAuthStatus('Enter the email address invited to your journal.');
+      if(configured) setAuthStatus('Enter your email to create an account or sign in.');
     }
   }
   async function fetchCloudEntries(){
@@ -197,11 +197,11 @@
     $('loginBtn').disabled=true; $('loginBtn').textContent='Sending…';
     const {error}=await supabaseClient.auth.signInWithOtp({
       email,
-      options:{shouldCreateUser:false,emailRedirectTo:window.location.origin+window.location.pathname}
+      options:{shouldCreateUser:true,emailRedirectTo:window.location.origin+window.location.pathname}
     });
     $('loginBtn').disabled=false; $('loginBtn').textContent='Email me a sign-in link ↗';
     if(error) setAuthStatus('Could not send the link: '+error.message,true);
-    else setAuthStatus('Check your inbox. Open the sign-in link on this device to access your journal. The link expires; request another if needed.');
+    else setAuthStatus('Check your inbox to verify your email and create your account, or to sign in if you already have one. Open the link on this device.');
   });
   $('signOutBtn').addEventListener('click',async()=>{
     if(!supabaseClient)return;
