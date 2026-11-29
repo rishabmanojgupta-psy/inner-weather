@@ -322,7 +322,7 @@
     startDate.setDate(startDate.getDate()-(windowDays-1));
     const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
     const from=iso(startDate), to=iso(endDate);
-    const dates=Object.keys(entries).filter(d=>/^\\d{4}-\\d{2}-\\d{2}$/.test(d)&&d>=from&&d<=to).sort();
+    const dates=Object.keys(entries).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=from&&d<=to).sort();
     const W=330,H=165,L=25,R=8,T=12,B=27,innerW=W-L-R,innerH=H-T-B;
     const dayNumber=s=>Math.floor(Date.parse(s+'T00:00:00Z')/86400000);
     const totalDays=windowDays-1;
@@ -334,7 +334,7 @@
     tickDays.forEach(offset=>{
       const d=new Date(startDate);d.setDate(d.getDate()+offset);
       if(offset>=windowDays)return;
-      const label=d.toLocaleDateString(undefined,chartRange==='week'?{weekday:'narrow'}:{month:'numeric',day:'numeric'});
+      const label=d.toLocaleDateString(undefined,chartRange==='week'?{weekday:'short'}:{month:'numeric',day:'numeric'});
       const xx=L+(offset/totalDays)*innerW;
       bits+=`<text x="${xx}" y="${H-7}" text-anchor="middle">${label}</text>`;
     });
