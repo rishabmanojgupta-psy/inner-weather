@@ -3,5 +3,5 @@
 // A legacy anon key also works. NEVER place a Secret / service_role key in this file.
 window.INNER_WEATHER_CONFIG = {
   supabaseUrl: "https://YOUR_PROJECT_REF.supabase.co",
-  supabasePublishableKey: "YOUR_PUBLISHABLE_KEY"
+  supabasePublishableKey: "sb_publishable_lQYjyWEEDGXOX_t1e4ikWA_AVNxVYvB"
 };
